@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>認識與體驗學習障礙</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts 的 Inter 字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 自定義樣式 */
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* 閱讀障礙體驗的文字效果 */
+        .dyslexia-char {
+            display: inline-block;
+            transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+        }
+        /* 數學障礙體驗的數字效果 */
+        .dyscalculia-char {
+            display: inline-block;
+            transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+            min-width: 1.2ch; /* 保持寬度穩定 */
+            text-align: center;
+        }
+        /* 禁用輸入框的樣式 */
+        textarea:disabled {
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <!-- 標題和介紹 -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-sky-700 mb-4">看見世界的不同樣貌</h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">本網頁旨在提升大眾對「學習障礙（Learning Disabilities）」的認識，並透過簡單的互動體驗，感受學障者在學習過程中可能遇到的部分挑戰。</p>
+        </header>
+
+        <main>
+            <!-- 什麼是學習障礙？ -->
+            <section id="intro" class="mb-16 bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-3xl font-bold text-sky-600 mb-4">什麼是學習障礙？</h2>
+                <p class="text-base md:text-lg leading-relaxed text-gray-700 mb-8">
+                    學習障礙是指在聽、說、讀、寫、算等學習能力中，某項或多項出現顯著困難。這些困難源於<strong class="text-orange-600 font-bold">腦神經功能的差異</strong>，與<strong class="text-orange-600 font-bold">智力、懶惰或學習態度無關</strong>。學障者只是需要<strong class="text-orange-600 font-bold">用不同的方法來學習和理解這個世界</strong>。讓我們一起來了解他們獨特的視角。
+                </p>
+                <div class="border-t pt-8">
+                    <h3 class="text-2xl font-bold text-sky-600 mb-6 text-center">他們也看見不同的世界</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="w-24 h-24 rounded-full bg-slate-200 flex items-center justify-center mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" /></svg>
+                            </div>
+                            <h4 class="font-bold text-lg">湯姆·克魯斯</h4>
+                            <p class="text-sm text-gray-600">他患有閱讀障礙，但他透過毅力和不同的學習方法，克服了挑戰，在演藝事業上取得了巨大的成功。</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-24 h-24 rounded-full bg-slate-200 flex items-center justify-center mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7.014A8.003 8.003 0 0112 3c1.398 0 2.743.57 3.714 1.486A8.007 8.007 0 0121 10c-1 1-2.01 2.01-2.01 2.01S19 13 21 13a8 8 0 01-3.343 5.657zM12 6V3m0 18v-3" /></svg>
+                            </div>
+                            <h4 class="font-bold text-lg">愛因斯坦</h4>
+                            <p class="text-sm text-gray-600">許多歷史學家推斷他可能具有學習障礙特質。他的故事告訴我們，非傳統的思維方式有時能帶來最偉大的創新。</p>
+                        </div>
+                         <div class="flex flex-col items-center">
+                            <div class="w-24 h-24 rounded-full bg-slate-200 flex items-center justify-center mb-4">
+                               <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                               </svg>
+                            </div>
+                            <h4 class="font-bold text-lg">蕭敬騰</h4>
+                            <p class="text-sm text-gray-600">他有閱讀障礙，但他找到了透過圖像和音樂學習的方式，成為了一位傑出的歌手和音樂家。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 互動體驗區 -->
+            <section id="experience" class="mb-16">
+                <h2 class="text-3xl font-bold text-sky-600 mb-8 text-center">互動體驗區</h2>
+                <div class="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-8">
+
+                    <!-- 1. 閱讀障礙 (Dyslexia) -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="text-2xl font-bold text-amber-600 mb-2">體驗一：閱讀障礙 (Dyslexia)</h3>
+                        <p class="text-gray-600 mb-6">對某些閱讀障礙者來說，文字可能看起來會跳動、翻轉、閃爍或順序錯亂。請試著在下方混亂的文字中，找出故事的內容。</p>
+                        <div id="dyslexia-text-container" class="p-6 border border-amber-200 rounded-lg bg-amber-50 text-lg leading-loose min-h-[200px] overflow-hidden">
+                            <p id="dyslexia-text"></p>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-amber-200">
+                             <p id="dyslexia-question" class="text-lg font-semibold mb-4 text-center"></p>
+                             <div class="flex items-center justify-center gap-4">
+                                <input type="text" id="dyslexia-answer" class="text-lg w-48 text-center p-2 border-2 border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-400 focus:outline-none">
+                                <button id="check-dyslexia-answer" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105">送出答案</button>
+                                <button id="new-dyslexia-quest" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-6 rounded-lg transition-all duration-300">換一題</button>
+                            </div>
+                            <p id="dyslexia-feedback" class="mt-4 text-lg font-medium h-6 text-center"></p>
+                        </div>
+                    </div>
+
+                    <!-- 2. 書寫障礙 (Dysgraphia) -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="text-2xl font-bold text-violet-600 mb-2">體驗二：書寫障礙 (Dysgraphia)</h3>
+                        <p class="text-gray-600 mb-6">書寫障礙可能讓文字的輸出變得困難。請試著在下方打出指定的句子，感受一下文字失控的感覺。</p>
+                        <div class="flex flex-col md:flex-row gap-4 mb-4">
+                            <!-- English Section -->
+                            <div class="flex-1">
+                                <p class="text-center text-gray-500 text-sm mb-1">英文題目</p>
+                                <p id="dysgraphia-sentence-en" class="text-center bg-violet-50 p-3 rounded-md text-violet-800 font-mono border border-violet-200 min-h-[52px] flex items-center justify-center"></p>
+                                <textarea id="dysgraphia-input-en" class="mt-2 w-full h-24 p-4 border border-violet-200 rounded-lg bg-violet-50 focus:ring-2 focus:ring-violet-400 focus:outline-none transition" placeholder="在這裡輸入英文..."></textarea>
+                            </div>
+                            <!-- Chinese Section -->
+                            <div class="flex-1">
+                                <p class="text-center text-gray-500 text-sm mb-1">中文題目</p>
+                                <p id="dysgraphia-sentence-zh" class="text-center bg-violet-50 p-3 rounded-md text-violet-800 font-mono border border-violet-200 min-h-[52px] flex items-center justify-center"></p>
+                                <textarea id="dysgraphia-input-zh" class="mt-2 w-full h-24 p-4 border border-violet-200 rounded-lg bg-violet-50 focus:ring-2 focus:ring-violet-400 focus:outline-none transition" placeholder="在這裡輸入中文..."></textarea>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button id="new-dysgraphia-quest" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-6 rounded-lg transition-all duration-300">換一題</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. 數學障礙 (Dyscalculia) -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="text-2xl font-bold text-emerald-600 mb-2">體驗三：數學障礙 (Dyscalculia)</h3>
+                        <p class="text-gray-600 mb-6">數字和符號可能看起來不穩定、鏡像或變成其他相似的樣子，使得基本的計算也變得充滿挑戰。請試著回答下面的問題。</p>
+                        <div class="flex flex-col items-center justify-center bg-emerald-50 p-8 rounded-lg border border-emerald-200">
+                            <div id="dyscalculia-problem" class="text-5xl font-mono font-bold mb-6 flex justify-center items-center">
+                                <!-- 數學問題將由 JS 生成 -->
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <input type="number" id="dyscalculia-answer" class="text-2xl w-32 text-center p-2 border-2 border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                                <button id="check-dyscalculia-answer" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105">送出</button>
+                            </div>
+                            <p id="dyscalculia-feedback" class="mt-4 text-lg font-medium h-6"></p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+            
+            <!-- 更多資源 -->
+            <section id="resources" class="text-center bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                 <h2 class="text-3xl font-bold text-sky-600 mb-4">了解更多</h2>
+                 <p class="text-gray-600 mb-6">學習障礙的世界遠比這裡呈現的更豐富多元。如果您想深入了解，可以參考以下資源：</p>
+                 <div class="flex justify-center gap-4">
+                    <a href="https://www.ald.org.tw/" target="_blank" class="text-sky-700 hover:text-sky-900 underline font-semibold">中華民國學習障礙協會</a>
+                    <a href="https://special.moe.gov.tw/" target="_blank" class="text-sky-700 hover:text-sky-900 underline font-semibold">教育部特殊教育網</a>
+                 </div>
+            </section>
+
+        </main>
+        
+        <footer class="text-center mt-12 py-6 border-t">
+            <p class="text-gray-500">用同理心和理解，建立一個更包容的社會。</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- 閱讀障礙 (Dyslexia) 體驗 ---
+            const dyslexiaTextEl = document.getElementById('dyslexia-text');
+            const dyslexiaQuestionEl = document.getElementById('dyslexia-question');
+            const dyslexiaAnswerInput = document.getElementById('dyslexia-answer');
+            const dyslexiaFeedbackEl = document.getElementById('dyslexia-feedback');
+
+            const dyslexiaQuests = [
+                // 題型一：動態文字 (Jumble)
+                { 
+                    type: 'jumble',
+                    text: "從前從前，在一片陽光普照的森林裡，住著一隻充滿好奇心的小兔子，他的名字叫做奇奇。奇奇最喜歡的事情，就是探索森林裡的每一個角落。", 
+                    question: "請問，故事中小兔子的名字叫做什麼？", 
+                    answer: "奇奇" 
+                },
+                { 
+                    type: 'jumble',
+                    text: "在深藍色的海洋深處，有一隻名叫波波的快樂小海豚。波波每天都和他的朋友們一起玩捉迷藏，他們最喜歡躲在五顏六色的珊瑚後面。", 
+                    question: "請問，小海豚的名字是什麼？", 
+                    answer: "波波" 
+                },
+                { 
+                    type: 'jumble',
+                    text: "傍晚時分，天空被染成了美麗的橘紅色。一隻小貓咪，名叫咪咪，正坐在窗邊，安靜地看著外面的星星一顆顆亮起來。牠喜歡這種寧靜的時刻。", 
+                    question: "請問，小貓咪的名字叫什麼？", 
+                    answer: "咪咪" 
+                },
+                { 
+                    type: 'jumble',
+                    text: "在一個熱鬧的廚房裡，有一位叫做小當家的年輕廚師。他正在準備一道美味的炒飯，鍋子裡發出了滋滋作響的聲音，香味四溢。", 
+                    question: "請問，這位廚師的名字叫什麼？", 
+                    answer: "小當家" 
+                },
+                
+                // 題型二：靜態文字 (Static Distortion)
+                { 
+                    type: 'static', 
+                    text: '在一座<span style="transform: scaleX(-1); display:inline-block;">高</span>聳的山<span style="transform: rotate(180deg); display:inline-block;">頂</span>上，住著一隻勇敢的小老鷹。他每天都<span style="transform: scaleX(-1); display:inline-block;">非</span>常努力地練習<span style="transform: rotate(180deg); display:inline-block;">飛</span>行，夢想著有朝一日能飛越<span style="transform: scaleX(-1); display:inline-block;">最</span>高的山峰。他的<span style="transform: scaleX(-1); display:inline-block;">眼</span>睛非常銳利，能夠<span style="transform: rotate(180deg); display:inline-block;">看</span>見遠方<span style="transform: scaleX(-1); display:inline-block;">地</span>面上的微小<span style="transform: rotate(180deg); display:inline-block;">動</span>物。山<span style="transform: scaleX(-1); display:inline-block;">腳</span>下有<span style="transform: rotate(180deg); display:inline-block;">一</span>條清澈的小<span style="transform: scaleX(-1); display:inline-block;">溪</span>，<span style="transform: rotate(180deg); display:inline-block;">陽</span>光下閃閃<span style="transform: scaleX(-1); display:inline-block;">發</span>亮。', 
+                    question: "請問，小老鷹住在哪裡？", 
+                    answer: "山頂上" 
+                },
+                {
+                    type: 'static',
+                    text: '在一個<span style="transform: scaleX(-1); display:inline-block;">安</span>靜的圖書<span style="transform: rotate(180deg); display:inline-block;">館</span>角落，住著一隻<span style="transform: scaleX(-1); display:inline-block;">喜</span>歡惡作劇的小精靈。牠最<span style="transform: rotate(180deg); display:inline-block;">愛</span>藏在<span style="transform: scaleX(-1); display:inline-block;">高</span>高的書架<span style="transform: rotate(180deg); display:inline-block;">後</span>面，偷偷<span style="transform: scaleX(-1); display:inline-block;">觀</span>察大家<span style="transform: rotate(180deg); display:inline-block;">安</span>靜閱讀的<span style="transform: scaleX(-1); display:inline-block;">樣</span>子。圖書館的<span style="transform: rotate(180deg); display:inline-block;">窗</span>戶外，有片<span style="transform: scaleX(-1); display:inline-block;">美</span>麗的花園，開<span style="transform: rotate(180deg); display:inline-block;">滿</span>了五<span style="transform: scaleX(-1); display:inline-block;">顏</span>六色的<span style="transform: rotate(180deg); display:inline-block;">花</span>朵，陽光<span style="transform: scaleX(-1); display:inline-block;">灑</span>進來非常<span style="transform: rotate(180deg); display:inline-block;">溫</span>暖。',
+                    question: '請問，圖書館的窗戶外有什麼？',
+                    answer: '花園'
+                },
+                { 
+                    type: 'static', 
+                    text: '一個<span style="transform: scaleX(-1); display:inline-block;">小</span><span style="transform: rotate(180deg); display:inline-block;">男</span>孩<span style="transform: scaleX(-1); display:inline-block;">在</span>公園裡<span style="transform: rotate(180deg); display:inline-block;">放</span>風箏。那<span style="transform: scaleX(-1); display:inline-block;">是</span>一個<span style="transform: rotate(180deg); display:inline-block;">藍</span>色的風箏，<span style="transform: scaleX(-1); display:inline-block;">像</span>小鳥一樣<span style="transform: rotate(180deg); display:inline-block;">在</span>天空中<span style="transform: scaleX(-1); display:inline-block;">自</span>由<span style="transform: rotate(180deg); display:inline-block;">飛</span>翔。他<span style="transform: scaleX(-1); display:inline-block;">跑</span>得很快，<span style="transform: rotate(180deg); display:inline-block;">風</span>箏也<span style="transform: scaleX(-1); display:inline-block;">飛</span>得<span style="transform: rotate(180deg); display:inline-block;">越</span>來越<span style="transform: scaleX(-1); display:inline-block;">高</span>，<span style="transform: rotate(180deg); display:inline-block;">他</span>的心情<span style="transform: scaleX(-1); display:inline-block;">也</span>跟著<span style="transform: rotate(180deg); display:inline-block;">飛</span>揚起來。', 
+                    question: "請問，風箏是什麼顏色的？", 
+                    answer: "藍色" 
+                },
+                {
+                    type: 'static',
+                    text: '<span style="transform: scaleX(-1); display:inline-block;">月</span>光<span style="transform: rotate(180deg); display:inline-block;">下</span>的<span style="transform: scaleX(-1); display:inline-block;">海</span>邊<span style="transform: rotate(180deg); display:inline-block;">非</span>常<span style="transform: scaleX(-1); display:inline-block;">浪</span>漫。<span style="transform: rotate(180deg); display:inline-block;">海</span>浪<span style="transform: scaleX(-1); display:inline-block;">輕</span>輕<span style="transform: rotate(180deg); display:inline-block;">拍</span>打著<span style="transform: scaleX(-1); display:inline-block;">沙</span>灘，<span style="transform: rotate(180deg); display:inline-block;">發</span>出<span style="transform: scaleX(-1); display:inline-block;">悅</span>耳的<span style="transform: rotate(180deg); display:inline-block;">聲</span>音。<span style="transform: scaleX(-1); display:inline-block;">小</span>螃蟹<span style="transform: rotate(180deg); display:inline-block;">們</span><span style="transform: scaleX(-1); display:inline-block;">從</span>洞裡<span style="transform: rotate(180deg); display:inline-block;">爬</span>出來，<span style="transform: scaleX(-1); display:inline-block;">在</span>沙<span style="transform: rotate(180deg); display:inline-block;">灘</span>上<span style="transform: scaleX(-1); display:inline-block;">留</span>下<span style="transform: rotate(180deg); display:inline-block;">一</span>串串<span style="transform: scaleX(-1); display:inline-block;">小</span>小的<span style="transform: rotate(180deg); display:inline-block;">腳</span>印。',
+                    question: '請問，是誰在沙灘上留下腳印？',
+                    answer: '小螃蟹'
+                }
+            ];
+            let currentDyslexiaAnswer = '';
+            let dyslexiaInterval = null;
+
+            function generateDyslexiaQuest() {
+                if (dyslexiaInterval) clearInterval(dyslexiaInterval); // 總是在最前面清除計時器
+
+                const quest = dyslexiaQuests[Math.floor(Math.random() * dyslexiaQuests.length)];
+                currentDyslexiaAnswer = quest.answer;
+
+                // 清空內容並設定問題
+                dyslexiaTextEl.innerHTML = '';
+                dyslexiaQuestionEl.innerText = quest.question;
+                dyslexiaAnswerInput.value = '';
+                dyslexiaFeedbackEl.innerText = '';
+                
+                // 根據題型決定要執行的效果
+                if (quest.type === 'jumble') {
+                    // 題型一：動態文字
+                    dyslexiaTextEl.innerHTML = quest.text.split('').map(char => `<span class="dyslexia-char">${char}</span>`).join('');
+                    startDyslexiaEffect();
+                } else if (quest.type === 'static') {
+                    // 題型二：靜態文字 (包含顛倒、錯位、漏字)
+                    dyslexiaTextEl.innerHTML = `<p>${quest.text}</p>`;
+                    // 不需要啟動計時器，保持靜態
+                }
+            }
+
+            function startDyslexiaEffect() {
+                const chars = dyslexiaTextEl.querySelectorAll('.dyslexia-char');
+                dyslexiaInterval = setInterval(() => {
+                    chars.forEach((char, i) => {
+                        char.style.transform = 'translate(0, 0) rotate(0deg)';
+                        char.style.opacity = '1';
+
+                        if (Math.random() < 0.15) {
+                            const randomEffect = Math.random();
+                            if (randomEffect < 0.25) {
+                                const xOffset = (Math.random() - 0.5) * 10;
+                                const yOffset = (Math.random() - 0.5) * 10;
+                                char.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+                            } else if (randomEffect < 0.5) {
+                                const rotation = (Math.random() - 0.5) * 30;
+                                char.style.transform = `rotate(${rotation}deg)`;
+                            } else if (randomEffect < 0.75) {
+                                char.style.opacity = '0.3';
+                            } else {
+                                const nextChar = chars[i + 1];
+                                if (nextChar) {
+                                    const currentHtml = char.innerHTML;
+                                    char.innerHTML = nextChar.innerHTML;
+                                    nextChar.innerHTML = currentHtml;
+                                }
+                            }
+                        }
+                    });
+                }, 100);
+            }
+            
+            document.getElementById('check-dyslexia-answer').addEventListener('click', () => {
+                if (dyslexiaAnswerInput.value.trim() === currentDyslexiaAnswer) {
+                    dyslexiaFeedbackEl.textContent = '答對了！你成功克服挑戰了！';
+                    dyslexiaFeedbackEl.className = 'mt-4 text-lg font-medium h-6 text-center text-green-600';
+                } else {
+                    dyslexiaFeedbackEl.textContent = '不對喔，再仔細看看！';
+                    dyslexiaFeedbackEl.className = 'mt-4 text-lg font-medium h-6 text-center text-red-500';
+                }
+            });
+            document.getElementById('new-dyslexia-quest').addEventListener('click', generateDyslexiaQuest);
+
+
+            // --- 書寫障礙 (Dysgraphia) 體驗 ---
+            const dysgraphiaSentenceEnEl = document.getElementById('dysgraphia-sentence-en');
+            const dysgraphiaSentenceZhEl = document.getElementById('dysgraphia-sentence-zh');
+            const dysgraphiaInputEn = document.getElementById('dysgraphia-input-en');
+            const dysgraphiaInputZh = document.getElementById('dysgraphia-input-zh');
+            
+            const dysgraphiaSentencesEn = [ "Practice makes perfect.", "Believe in yourself.", "Keep moving forward.", "The sky is the limit." ];
+            const dysgraphiaSentencesZh = [ "今天天氣真好。", "學習是一條漫長的路。", "永不放棄你的夢想。" ];
+
+            function generateDysgraphiaQuest() {
+                dysgraphiaSentenceEnEl.innerText = '';
+                dysgraphiaSentenceZhEl.innerText = '';
+                dysgraphiaInputEn.value = '';
+                dysgraphiaInputZh.value = '';
+
+                if (Math.random() < 0.5) {
+                    const sentence = dysgraphiaSentencesEn[Math.floor(Math.random() * dysgraphiaSentencesEn.length)];
+                    dysgraphiaSentenceEnEl.innerText = sentence;
+                    dysgraphiaInputEn.disabled = false;
+                    dysgraphiaInputEn.classList.remove('bg-slate-100');
+                    dysgraphiaInputZh.disabled = true;
+                    dysgraphiaInputZh.classList.add('bg-slate-100');
+                } else {
+                    const sentence = dysgraphiaSentencesZh[Math.floor(Math.random() * dysgraphiaSentencesZh.length)];
+                    dysgraphiaSentenceZhEl.innerText = sentence;
+                    dysgraphiaInputZh.disabled = false;
+                    dysgraphiaInputZh.classList.remove('bg-slate-100');
+                    dysgraphiaInputEn.disabled = true;
+                    dysgraphiaInputEn.classList.add('bg-slate-100');
+                }
+            }
+            
+            document.getElementById('new-dysgraphia-quest').addEventListener('click', generateDysgraphiaQuest);
+            
+            const applyDysgraphiaEffect = (e) => {
+                setTimeout(() => {
+                    let value = e.target.value;
+                    if (value.length < 2) return;
+
+                    if (Math.random() < 0.2) {
+                        const randomIndex = Math.floor(Math.random() * (value.length - 1));
+                        let chars = value.split('');
+                        let temp = chars[randomIndex];
+                        chars[randomIndex] = chars[randomIndex + 1];
+                        chars[randomIndex + 1] = temp;
+                        e.target.value = chars.join('');
+                    }
+                    if (Math.random() < 0.1) {
+                        const randomIndex = Math.floor(Math.random() * value.length);
+                        let chars = value.split('');
+                        const char = chars[randomIndex];
+                        if (char.match(/[a-zA-Z]/)) {
+                             if (char === char.toUpperCase()) {
+                                chars[randomIndex] = char.toLowerCase();
+                            } else {
+                                chars[randomIndex] = char.toUpperCase();
+                            }
+                            e.target.value = chars.join('');
+                        }
+                    }
+                }, 10);
+            };
+
+            dysgraphiaInputEn.addEventListener('input', applyDysgraphiaEffect);
+            dysgraphiaInputZh.addEventListener('input', applyDysgraphiaEffect);
+
+            // --- 數學障礙 (Dyscalculia) 體驗 ---
+            const problemEl = document.getElementById('dyscalculia-problem');
+            const answerEl = document.getElementById('dyscalculia-answer');
+            const checkBtn = document.getElementById('check-dyscalculia-answer');
+            const feedbackEl = document.getElementById('dyscalculia-feedback');
+            
+            let correctAnswer;
+            let dyscalculiaInterval;
+
+            const visualConfusions = { '2': '5', '5': '2', '6': '9', '9': '6', '3': '8', '8': '3', '+': '×' };
+
+            function generateProblem() {
+                if(dyscalculiaInterval) clearInterval(dyscalculiaInterval);
+                const num1 = Math.floor(Math.random() * 10) + 1;
+                const num2 = Math.floor(Math.random() * 10) + 1;
+                correctAnswer = num1 + num2;
+                
+                problemEl.innerHTML = `
+                    <span class="dyscalculia-char">${num1}</span>
+                    <span class="dyscalculia-char">+</span>
+                    <span class="dyscalculia-char">${num2}</span>
+                    <span class="dyscalculia-char">=</span>
+                    <span class="dyscalculia-char">?</span>
+                `;
+                
+                dyscalculiaInterval = setInterval(animateNumbers, 250);
+            }
+
+            function animateNumbers() {
+                const chars = problemEl.querySelectorAll('.dyscalculia-char');
+                chars.forEach(char => {
+                    if (char.dataset.original) {
+                        char.innerText = char.dataset.original;
+                        delete char.dataset.original;
+                    }
+                    char.style.transform = 'scaleX(1)';
+
+                    if (Math.random() < 0.2) {
+                        const originalValue = char.innerText;
+                        
+                        if (visualConfusions[originalValue] && Math.random() < 0.5) {
+                             char.dataset.original = originalValue;
+                             char.innerText = visualConfusions[originalValue];
+                        } else {
+                            char.style.transform = 'scaleX(-1)';
+                        }
+                    }
+                });
+            }
+
+            checkBtn.addEventListener('click', () => {
+                const userAnswer = parseInt(answerEl.value, 10);
+                if (isNaN(userAnswer)) {
+                    feedbackEl.textContent = '請輸入數字！';
+                    feedbackEl.className = 'mt-4 text-lg font-medium h-6 text-red-500';
+                    return;
+                }
+
+                if (userAnswer === correctAnswer) {
+                    feedbackEl.textContent = '答對了！很棒！';
+                    feedbackEl.className = 'mt-4 text-lg font-medium h-6 text-green-600';
+                } else {
+                    feedbackEl.textContent = '再試一次看看！';
+                    feedbackEl.className = 'mt-4 text-lg font-medium h-6 text-red-500';
+                }
+                
+                setTimeout(() => {
+                    feedbackEl.textContent = '';
+                    answerEl.value = '';
+                    generateProblem();
+                }, 2000);
+            });
+
+            // --- 頁面初始化 ---
+            generateDyslexiaQuest();
+            generateDysgraphiaQuest();
+            generateProblem();
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
